@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <title>Submission Result</title>
+</head>
+<body>
+    <h1 class="funny-title">Submission Successful</h1>
+    <p>Thank you, <strong>{{ name }}</strong>!</p>
+    <p>We have sent a confirmation to <strong>{{ email }}</strong>.</p>
+    <p>Your favorite color is: <span style="color: {{ color }}"><strong>{{ color }}</strong></span>.</p>
+    <p>Your profession is: <strong>{{ profession }}.</strong></p>
+    <p>Your hobbies: <strong>{{ hobbies | join(', ') }}.</strong></p>
+    <p>Your level: <strong>{{ level }}.</strong></p>
+    <a class="back-link" href="/">Go back to form</a>
+</body>
+</html>

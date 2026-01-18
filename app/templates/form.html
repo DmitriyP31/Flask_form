@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <title>Funny Form</title>
+</head>
+<body>
+    <h1 class="funny-title">😄 Enter Your Details! 🦄</h1>
+    <form action="/submit" method="post" class="funny-form" novalidate >
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name" value="{{ values.get('name', '') if values else ''}}" required><br><br>
+        {% if errors and errors.name %}
+            <p class="error-message" style="margin-top: -15px">{{ errors.name }}</p>
+        {% endif %}
+
+        <label for="email">Your Awesome Email:</label>
+        <input type="email" id="email" name="email" value="{{ values.get('email', '') if values else '' }}" required>
+        <br><br>
+        {% if errors and errors.email %}
+            <p class="error-message" style="margin-top: -15px">{{ errors.email }}</p>
+        {% endif %}
+
+        <div class="color-section">
+            <label for="color">Your favorite color:</label>
+            <input type="color" id="color" name="color"
+                   value="{{ values.get('color', '#ff69b4') if values else '#ff69b4' }}"><br><br>
+        </div>
+        {% if errors and errors.color %}
+            <p class="error-message">{{ errors.color }}</p>
+        {% endif %}
+
+        <div class="profession-section">
+            <label for="profession">Your Profession:</label>
+            <select id="profession" name="profession" class="funny-select" required>
+                <option value="" disabled selected hidden >Сhoose a profession</option>
+                <option value="developer">Developer</option>
+                <option value="designer">Designer</option>
+                <option value="manager">Manager</option>
+            </select>
+            {% if errors and errors.profession %}
+            <p class="error-message">{{ errors.profession }}</p>
+            {% endif %}
+        </div>
+
+        <p>Your Hobbies:</p>
+        <label class="funny-checkbox">
+            <input type="checkbox" name="hobbies" value="books">📚 Books
+        </label>
+        <label class="funny-checkbox">
+            <input type="checkbox" name="hobbies" value="sports">⚽ Sports
+        </label>
+        <label class="funny-checkbox">
+            <input type="checkbox" name="hobbies" value="games">🎮 Games
+        </label>
+        {% if errors and errors.hobbies %}
+        <p class="error-message">{{ errors.hobbies }}</p>
+        {% endif %}
+
+        <p>Your Level:</p>
+        <div class="radio-group">
+            <label class="funny-radio">
+                <input type="radio" name="level" value="beginner" checked>
+                <span class="radio-dot">🐣 Beginner</span>
+            </label>
+            <label class="funny-radio">
+                <input type="radio" name="level" value="Advanced">
+                <span class="radio-dot">🚀 Advanced</span>
+            </label>
+            {% if errors and errors.level %}
+                <p class="error-message">{{ errors.level }}</p>
+            {% endif %}
+        </div>
+
+        <div class="help">
+            <button type="button" id="help-btn">?</button>
+        </div>
+
+        <div id="secret-container" style="display: none; margin-top: 20px; margin-bottom: 50px;">
+            <p class="funny-text">Ты нашел секретную кнопку!</p>
+            <button type="button" id="runaway-btn">Нажми меня!</button>
+        </div>
+
+        <button type="submit" class="funny-button">🚀 Let's Go!</button>
+    </form>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
